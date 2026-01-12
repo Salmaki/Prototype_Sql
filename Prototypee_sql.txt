@@ -1,0 +1,177 @@
+1_Afficher tous les articles (titre, datepub);
+select titre,date_publication from article;
++-----------------------+------------------+
+| titre                 | date_publication |
++-----------------------+------------------+
+| Article mis à jour    | 2025-01-10       |
+| Apprendre le SQL      | 2025-01-12       |
+| Organisation du temps | 2025-01-15       |
+| Article mis à jour    | 2025-01-10       |
+| Apprendre le SQL      | 2025-01-12       |
+| Organisation du temps | 2025-01-15       |
+| Article mis à jour    | 2025-07-18       |
+| Nouveau post          | 2025-07-18       |
+| Nouveau post          | 2025-07-18       |
+| Nouveau post          | 2025-07-18       |
++-----------------------+------------------+
+10 rows in set (0.00 sec)
+
+2_Afficher les Utilisateurs dont le nom commence par 'EL';
+select * from utilisateur
+    -> where nom like '%EL%';
++---------------+----------------+----------------------+--------------+
+| idUtilisateur | nom            | email                | mot_de_passe |
++---------------+----------------+----------------------+--------------+
+|             2 | Sara El Amrani | sara@gmail.com       | pass456      |
+|            16 | EL Amrani      | el.amrani@gmail.com  | pass123      |
+|            17 | EL Fassi       | el.fassi@gmail.com   | pass123      |
+|            18 | EL Idrissi     | el.idrissi@gmail.com | pass123      |
+|            19 | EL Alaoui      | el.alaoui@gmail.com  | pass123      |
++---------------+----------------+----------------------+--------------+
+5 rows in set (0.00 sec)
+
+3_Afficher les articles de l'utilisateur "id : 100" ordonnées par priorité par date croissant;
+ select * from article
+    -> where idUtilisateur = 100
+    -> order by date_publication asc;
++-----------+------------+---------------------+------------------+--------+---------------+-------------+---------+
+| idArticle | titre      | contenu             | date_publication | statut | idUtilisateur | idCategorie | nb_vues |
++-----------+------------+---------------------+------------------+--------+---------------+-------------+---------+
+|        11 | HTML       | Introduction simple | 2023-11-20       |      1 |           100 |           1 |       0 |
+|        12 | CSS        | Mise en forme       | 2023-12-10       |      1 |           100 |           1 |       0 |
+|        13 | JavaScript | Pages dynamiques    | 2024-01-05       |      1 |           100 |           1 |       0 |
++-----------+------------+---------------------+------------------+--------+---------------+-------------+---------+
+3 rows in set (0.00 sec)
+
+4_Afficher les articles publiés le mois dernier;
+select * from article
+    -> where month (date_publication) = 1
+    -> and year (date_publication) = 2025;
++-----------+-----------------------+-------------------------------------------------------------+------------------+--------+---------------+-------------+---------+
+| idArticle | titre                 | contenu                                                     | date_publication | statut | idUtilisateur | idCategorie | nb_vues |
++-----------+-----------------------+-------------------------------------------------------------+------------------+--------+---------------+-------------+---------+
+|         1 | Article mis à jour    | Le HTML est le langage de base pour créer des pages web.    | 2025-01-10       |      1 |             1 |           1 |       0 |
+|         2 | Apprendre le SQL      | Le SQL permet de gérer les bases de données relationnelles. | 2025-01-12       |      1 |             2 |           2 |       0 |
+|         3 | Organisation du temps | Bien organiser son temps améliore la productivité.          | 2025-01-15       |      1 |             3 |           3 |       0 |
+|         4 | Article mis à jour    | Le HTML est le langage de base pour créer des pages web.    | 2025-01-10       |      1 |             1 |           1 |       0 |
+|         5 | Apprendre le SQL      | Le SQL permet de gérer les bases de données relationnelles. | 2025-01-12       |      1 |             2 |           2 |       0 |
+|         6 | Organisation du temps | Bien organiser son temps améliore la productivité.          | 2025-01-15       |      1 |             3 |           3 |       0 |
++-----------+-----------------------+-------------------------------------------------------------+------------------+--------+---------------+-------------+---------+
+6 rows in set (0.00 sec)
+
+5_Afficher tous les articles postés aujourd'hui.$;
+select * from article
+    -> where date (date_publication) = curdate();
++-----------+-------+---------------+------------------+--------+---------------+-------------+---------+
+| idArticle | titre | contenu       | date_publication | statut | idUtilisateur | idCategorie | nb_vues |
++-----------+-------+---------------+------------------+--------+---------------+-------------+---------+
+|        14 | SQL   | Bases simples | 2026-01-08       |      1 |           100 |           1 |       0 |
+|        15 | PHP   | Code facile   | 2026-01-08       |      1 |           100 |           4 |       0 |
++-----------+-------+---------------+------------------+--------+---------------+-------------+---------+
+2 rows in set (0.00 sec)
+
+6_Afficher les articles archivés de l'utilisateur 'id=100';
+select * from article
+    -> where idUtilisateur = 100 and statut = 0;
++-----------+-------+---------------+------------------+--------+---------------+-------------+---------+
+| idArticle | titre | contenu       | date_publication | statut | idUtilisateur | idCategorie | nb_vues |
++-----------+-------+---------------+------------------+--------+---------------+-------------+---------+
+|        14 | SQL   | Bases simples | 2026-01-08       |      0 |           100 |           1 |       0 |
++-----------+-------+---------------+------------------+--------+---------------+-------------+---------+
+1 row in set (0.00 sec)
+7_Afficher le nombre d'articles 'publiés' de l'utilisateur 'Ahmed Alami';
+SELECT COUNT(*) AS nb_articles_publies
+    -> FROM article a
+    -> JOIN Utilisateur u ON a.idUtilisateur = u.idUtilisateur
+    -> WHERE u.nom = 'Ahmed Alami'
+    ->   AND a.statut = 1;
++---------------------+
+| nb_articles_publies |
++---------------------+
+|                   2 |
++---------------------+
+1 row in set (0.00 sec)
+8_Combien d'article ont été publié par mois dans l'année 2025;
+> SELECT
+    ->     MONTH(date_publication) AS mois,
+    ->     COUNT(*) AS nb_articles_publies
+    -> FROM article
+    -> WHERE statut = 1
+    ->   AND YEAR(date_publication) = 2025
+    -> GROUP BY MONTH(date_publication)
+    -> ORDER BY MONTH(date_publication);
++------+---------------------+
+| mois | nb_articles_publies |
++------+---------------------+
+|    1 |                   6 |
+|    7 |                   4 |
+|   12 |                   2 |
++------+---------------------+
+3 rows in set (0.01 sec)
+
+UPDATE
+1_Modifier la date de publication de l'article 155 par "02/01/2026";
+UPDATE article
+    -> SET date_publication = '2026-01-02'
+    -> WHERE idArticle = 155;
+Query OK, 1 row affected (0.01 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> SELECT *
+    -> FROM article
+    -> WHERE idArticle = 155;
++-----------+--------------+--------------+------------------+--------+---------------+-------------+---------+
+| idArticle | titre        | contenu      | date_publication | statut | idUtilisateur | idCategorie | nb_vues |
++-----------+--------------+--------------+------------------+--------+---------------+-------------+---------+
+|       155 | Article Test | Contenu test | 2026-01-02       |      1 |           100 |           1 |       0 |
++-----------+--------------+--------------+------------------+--------+---------------+-------------+---------+
+1 row in set (0.00 sec)
+2_Modifier l'état de l'article 155  "Archivé";
+
+ UPDATE article
+    -> SET statut = 0
+    -> WHERE idArticle = 155;
+Query OK, 1 row affected (0.01 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> SELECT idArticle, titre, statut
+    -> FROM article
+    -> WHERE idArticle = 155;
++-----------+--------------+--------+
+| idArticle | titre        | statut |
++-----------+--------------+--------+
+|       155 | Article Test |      0 |
++-----------+--------------+--------+
+1 row in set (0.00 sec)
+
+DELETE
+1_Supprimer les articles de l'utilisateur '2'; 
+DELETE FROM commentaire
+    -> WHERE idArticle IN (
+    ->     SELECT idArticle
+    ->     FROM article
+    ->     WHERE idUtilisateur = 2
+    -> );
+Query OK, 2 rows affected (0.01 sec)
+
+mysql> DELETE FROM article
+    -> WHERE idUtilisateur = 2;
+Query OK, 2 rows affected (0.00 sec)
+
+mysql> SELECT *
+    -> FROM article
+    -> WHERE idUtilisateur = 2;
+Empty set (0.00 sec)
+2_Supprimer l'utilisateur  "Ahmed Alami";
+DELETE FROM article
+    -> WHERE idUtilisateur = 101;
+Query OK, 0 rows affected (0.00 sec)
+
+mysql> DELETE FROM Utilisateur
+    -> WHERE idUtilisateur = 101;
+Query OK, 1 row affected (0.00 sec)
+
+mysql> SELECT *
+    -> FROM Utilisateur
+    -> WHERE nom = 'Ahmed Alami';
+Empty set (0.00 sec)
